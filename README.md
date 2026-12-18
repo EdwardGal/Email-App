@@ -7,6 +7,7 @@
 
 
 - **React 19**, **Vite 7**
+- **TypeScript** (strict type checking)
 - **Sass** (модули + дизайн-токены в `src/styles/variables.scss`)
 - **@dnd-kit/react** — drag-and-drop
 - **Typograf** — типографика текста при сборке письма
@@ -14,14 +15,15 @@
 
 ## Требования
 
-- Node.js **18+** (рекомендуется актуальный LTS)
+- Node.js **20.19+** (рекомендуется актуальный LTS)
 
 ## Установка и скрипты
 
 ```bash
 npm install
 npm run dev      # разработка, по умолчанию http://localhost:5173 (host: true в Vite)
-npm run build    # production-сборка в dist/
+npm run build    # проверка типов и production-сборка в docs/
+npm run typecheck # только проверка типов
 npm run preview  # локальный просмотр собранного проекта
 npm run lint     # ESLint
 ```
@@ -42,24 +44,24 @@ npm run lint     # ESLint
 
 Состояние песочницы сериализуется в браузер при **ненулевом** списке шаблонов:
 
-- Ключ: `email_builder:sandbox:v1` (см. `src/utils/constants.js`).
-- Логика чтения/записи и статусов: `src/utils/sandboxStorage.js` (`EMPTY` / `OK` / `CORRUPTED`).
+- Ключ: `email_builder:sandbox:v1` (см. `src/utils/constants.ts`).
+- Логика чтения/записи и статусов: `src/utils/sandboxStorage.ts` (`EMPTY` / `OK` / `CORRUPTED`).
 
 ## Структура проекта (кратко)
 
 ```
 src/
-  App.jsx                 # корневой layout, провайдер DnD, автосохранение
+  App.tsx                 # корневой layout, провайдер DnD, автосохранение
   components/             # Header, Menu, Sandbox, Toolbar, Settings, Preview, Prompt, Toast
   patterns/               # данные и шаблоны блоков
-  result/                 # сборка HTML: content.js, media.js, result.js
+  result/                 # сборка HTML: content.ts, media.ts, result.ts
   utils/                  # константы, sandboxStorage, хелперы
   styles/                 # variables.scss и глобальные стили
 ```
 
 ## Конфигурация dev-сервера
 
-В `vite.config.js` заданы `server.host: true` и `server.port: 5173` — удобно для доступа с других устройств в сети.
+В `vite.config.ts` настроены базовый путь и каталог production-сборки (`docs/`).
 
 ## Лицензия
 
